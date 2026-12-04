@@ -1,7 +1,3 @@
-//
-// Created by octavel on 12/1/26.
-//
-
 #include <algorithm>
 #include <fstream>
 #include <iostream>
