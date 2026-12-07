@@ -12,7 +12,7 @@
     std::cerr << str << std::endl;
 
 int main() {
-  std::ifstream file("../inputs/input03");
+  std::ifstream file("inputs/input03");
 
   std::unordered_map<size_t, std::flat_set<size_t>> y_to_x{};
 
