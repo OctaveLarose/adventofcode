@@ -2,21 +2,17 @@
 #include <flat_set>
 #include <fstream>
 #include <iostream>
-#include <limits.h>
-#include <map>
 #include <queue>
 #include <ranges>
-#include <unordered_map>
 
 #define DEBUG_ON false
 #define DEBUG(str)                                                                                                     \
   if (DEBUG_ON)                                                                                                        \
     std::cerr << str << std::endl;
 
-enum Barcode { RED, ORANGE, YELLOW, GREEN, BLUE, VIOLET, WILDCARD };
+enum class Barcode { RED, ORANGE, YELLOW, GREEN, BLUE, VIOLET, WILDCARD };
 
-template <typename T>
-void printVector(const std::vector<T> &vec) {
+template <typename T> void printVector(const std::vector<T> &vec) {
   for (const auto &item : vec) {
     std::cout << item << " ";
   }
@@ -40,27 +36,23 @@ Barcode char_to_barcode(const char c) {
   case '?':
     return Barcode::WILDCARD;
   default:
-    std::cerr << "Parsing error" << std::endl;
-    exit(42);
+    std::unreachable();
   }
 }
 
 bool check_if_valid_seq(const std::vector<Barcode> &seq, std::vector<Barcode> combination) {
-  int i = 0;
-  while (true) {
-    for (Barcode& b : combination) {
-      if (i == seq.size()) {
-        return true;
-      }
-      if (b == Barcode::WILDCARD && seq[i] != Barcode::WILDCARD) {
-        b = seq[i];
-      } else if (seq[i] != Barcode::WILDCARD && b != seq[i]) {
-        return false;
-      }
+  const int COMBINATION_SIZE = combination.size();
 
-      i++;
+  for (int i = 0; i < seq.size(); i++) {
+    Barcode &b = combination[i % COMBINATION_SIZE];
+
+    if (b == Barcode::WILDCARD && seq[i] != Barcode::WILDCARD) {
+      b = seq[i];
+    } else if (seq[i] != Barcode::WILDCARD && b != seq[i]) {
+      return false;
     }
   }
+  return true;
 }
 
 int get_num_instructions(const std::vector<Barcode> &seq) {
@@ -99,7 +91,7 @@ int main() {
   // --------
 
   std::vector<Barcode> flat_sequence = {};
-  for (Barcode b: sequences | std::views::join) {
+  for (Barcode b : sequences | std::views::join) {
     flat_sequence.push_back(b);
   }
 
